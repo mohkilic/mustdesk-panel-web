@@ -8,6 +8,7 @@
         <component :is="`el-icon-${route.meta.icon}`"></component>
       </el-icon>
       <span>{{ T(route.meta?.title) || T(route.name) }}</span>
+      <el-tooltip v-if="menuInfo(route.meta?.title)" :content="menuInfo(route.meta?.title)" placement="right"><el-icon class="mustdesk-info"><el-icon-info-filled /></el-icon></el-tooltip>
     </template>
     <menu-item v-for="(_route,_index) in route.children"
                :route="_route"
@@ -19,12 +20,14 @@
       <component :is="`el-icon-${parseRoute(route).meta.icon}`"></component>
     </el-icon>
     <span>{{ T(parseRoute(route).meta?.title) || T(parseRoute(route).name) }}</span>
+    <el-tooltip v-if="menuInfo(parseRoute(route).meta?.title)" :content="menuInfo(parseRoute(route).meta?.title)" placement="right"><el-icon class="mustdesk-info"><el-icon-info-filled /></el-icon></el-tooltip>
   </el-menu-item>
 </template>
 
 <script>
   import { defineComponent } from 'vue'
   import { T } from '@/utils/i18n'
+  import { menuInfo } from '@/utils/mustdesk_info'
 
   export default defineComponent({
     name: 'MenuItem',
@@ -45,10 +48,16 @@
       return {
         parseRoute,
         T,
+        menuInfo,
       }
     },
   })
 </script>
 
 <style lang="scss" scoped>
+  .mustdesk-info {
+    margin-left: 6px;
+    font-size: 13px;
+    opacity: 0.6;
+  }
 </style>

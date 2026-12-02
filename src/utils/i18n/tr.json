@@ -1,0 +1,535 @@
+{
+    "Login":  {
+                  "One":  "Giriş"
+              },
+    "Logout":  {
+                   "One":  "Çıkış"
+               },
+    "Register":  {
+                     "One":  "Kayıt Ol"
+                 },
+    "Confirm":  {
+                    "One":  "Onayla"
+                },
+    "Username":  {
+                     "One":  "Kullanıcı Adı"
+                 },
+    "Password":  {
+                     "One":  "Şifre"
+                 },
+    "LoginSuccess":  {
+                         "One":  "Giriş başarılı"
+                     },
+    "ForgotPassword":  {
+                           "One":  "Şifremi Unuttum"
+                       },
+    "ResetPassword":  {
+                          "One":  "Şifreyi Sıfırla"
+                      },
+    "ChangePassword":  {
+                           "One":  "Şifre Değiştir"
+                       },
+    "Userinfo":  {
+                     "One":  "Kullanıcı Bilgileri"
+                 },
+    "ParamRequired":  {
+                          "One":  "{param} zorunludur"
+                      },
+    "HasBind":  {
+                    "One":  "Bağlı"
+                },
+    "NoBind":  {
+                   "One":  "Bağlı değil"
+               },
+    "UnBind":  {
+                   "One":  "Bağlantıyı Kaldır"
+               },
+    "ToBind":  {
+                   "One":  "Bağla"
+               },
+    "Confirm?":  {
+                     "One":  "{param} onaylıyor musunuz?"
+                 },
+    "Cancel":  {
+                   "One":  "İptal"
+               },
+    "Platform":  {
+                     "One":  "Platform"
+                 },
+    "Status":  {
+                   "One":  "Durum"
+               },
+    "Actions":  {
+                    "One":  "İşlemler"
+                },
+    "Filter":  {
+                   "One":  "Filtrele"
+               },
+    "Add":  {
+                "One":  "Ekle"
+            },
+    "Hostname":  {
+                     "One":  "Bilgisayar Adı"
+                 },
+    "Alias":  {
+                  "One":  "Takma Ad"
+              },
+    "Hash":  {
+                 "One":  "Şifre Özeti"
+             },
+    "Tags":  {
+                 "One":  "Etiketler"
+             },
+    "Edit":  {
+                 "One":  "Düzenle"
+             },
+    "Delete":  {
+                   "One":  "Sil"
+               },
+    "Create":  {
+                   "One":  "Oluştur"
+               },
+    "Update":  {
+                   "One":  "Güncelle"
+               },
+    "LoginName":  {
+                      "One":  "Giriş Adı"
+                  },
+    "Submit":  {
+                   "One":  "Gönder"
+               },
+    "OperationSuccess":  {
+                             "One":  "İşlem başarılı"
+                         },
+    "Owner":  {
+                  "One":  "Sahibi"
+              },
+    "Name":  {
+                 "One":  "Ad"
+             },
+    "Color":  {
+                  "One":  "Renk"
+              },
+    "CreatedAt":  {
+                      "One":  "Oluşturulma"
+                  },
+    "UpdatedAt":  {
+                      "One":  "Güncellenme"
+                  },
+    "Memory":  {
+                   "One":  "Bellek"
+               },
+    "Os":  {
+               "One":  "İşletim Sistemi"
+           },
+    "Uuid":  {
+                 "One":  "UUID"
+             },
+    "Version":  {
+                    "One":  "Sürüm"
+                },
+    "Type":  {
+                 "One":  "Tür"
+             },
+    "Group":  {
+                  "One":  "Grup"
+              },
+    "CommonGroup":  {
+                        "One":  "Normal Grup"
+                    },
+    "CommonGroupNote":  {
+                            "One":  "Grup üyelerini ve cihazlarını yalnızca yöneticiler görebilir"
+                        },
+    "SharedGroup":  {
+                        "One":  "Paylaşımlı Grup"
+                    },
+    "SharedGroupNote":  {
+                            "One":  "Tüm kullanıcılar grup üyelerini ve cihazlarını görebilir"
+                        },
+    "Nickname":  {
+                     "One":  "Görünen Ad"
+                 },
+    "UserTags":  {
+                     "One":  "Kullanıcı Etiketleri"
+                 },
+    "UserAddressBook":  {
+                            "One":  "Kullanıcı Adres Defteri"
+                        },
+    "IsAdmin":  {
+                    "One":  "Yönetici mi"
+                },
+    "PleaseInputNewPassword":  {
+                                   "One":  "Lütfen yeni şifreyi girin"
+                               },
+    "AutoRegister":  {
+                         "One":  "Otomatik Kayıt"
+                     },
+    "AutoRegisterNote":  {
+                             "One":  "Açıksa, harici hesapla ilk kez giren kullanıcıya otomatik hesap açılır"
+                         },
+    "ThirdName":  {
+                      "One":  "Harici Hesap Adı"
+                  },
+    "Close":  {
+                  "One":  "Kapat"
+              },
+    "OauthBinding":  {
+                         "One":  "Hesap bağlamaya izin veriyorsunuz"
+                     },
+    "OauthLogining":  {
+                          "One":  "Girişe izin veriyorsunuz"
+                      },
+    "OauthCloseNote":  {
+                           "One":  "Bu isteği siz yapmadıysanız sayfayı hemen kapatın"
+                       },
+    "OperationSuccessAndCloseAfter3Seconds":  {
+                                                  "One":  "İşlem başarılı, 3 saniye sonra kapanacak"
+                                              },
+    "ConfirmOauth":  {
+                         "One":  "Harici Girişi Onayla"
+                     },
+    "Device":  {
+                   "One":  "Cihaz"
+               },
+    "ChangeLang":  {
+                       "One":  "Türkçe"
+                   },
+    "My":  {
+               "One":  "Hesabım"
+           },
+    "Info":  {
+                 "One":  "Bilgilerim"
+             },
+    "AddressBooks":  {
+                         "One":  "Adres Defterleri"
+                     },
+    "System":  {
+                   "One":  "Sistem Yönetimi"
+               },
+    "PeerManage":  {
+                       "One":  "Cihazlar"
+                   },
+    "AddressBookManage":  {
+                              "One":  "Adres Defterleri"
+                          },
+    "GroupManage":  {
+                        "One":  "Gruplar"
+                    },
+    "UserManage":  {
+                       "One":  "Kullanıcılar"
+                   },
+    "UserAdd":  {
+                    "One":  "Kullanıcı Ekle"
+                },
+    "UserEdit":  {
+                     "One":  "Kullanıcı Düzenle"
+                 },
+    "TagsManage":  {
+                       "One":  "Etiketler"
+                   },
+    "OauthManage":  {
+                        "One":  "Harici Giriş"
+                    },
+    "LoginLog":  {
+                     "One":  "Giriş Kayıtları"
+                 },
+    "LastOnlineTime":  {
+                           "One":  "Son Çevrimiçi"
+                       },
+    "JustNow":  {
+                    "One":  "Az önce"
+                },
+    "MinutesAgo":  {
+                       "One":  "{param} dakika önce",
+                       "Other":  "{param} dakika önce"
+                   },
+    "HoursAgo":  {
+                     "One":  "{param} saat önce",
+                     "Other":  "{param} saat önce"
+                 },
+    "DaysAgo":  {
+                    "One":  "{param} gün önce",
+                    "Other":  "{param} gün önce"
+                },
+    "MonthsAgo":  {
+                      "One":  "{param} ay önce",
+                      "Other":  "{param} ay önce"
+                  },
+    "YearsAgo":  {
+                     "One":  "{param} yıl önce",
+                     "Other":  "{param} yıl önce"
+                 },
+    "MinutesLess":  {
+                        "One":  "{param} dakikadan az",
+                        "Other":  "{param} dakikadan az"
+                    },
+    "HoursLess":  {
+                      "One":  "{param} saatten az",
+                      "Other":  "{param} saatten az"
+                  },
+    "DaysLess":  {
+                     "One":  "{param} günden az",
+                     "Other":  "{param} günden az"
+                 },
+    "Export":  {
+                   "One":  "Dışa Aktar"
+               },
+    "AddToAddressBook":  {
+                             "One":  "Adres Defterine Ekle"
+                         },
+    "BatchDelete":  {
+                        "One":  "Toplu Sil"
+                    },
+    "PleaseSelectData":  {
+                             "One":  "Lütfen kayıt seçin"
+                         },
+    "PasswordType":  {
+                         "One":  "Şifre Türü"
+                     },
+    "OncePassword":  {
+                         "One":  "Tek Kullanımlık Şifre"
+                     },
+    "FixedPassword":  {
+                          "One":  "Kalıcı Şifre"
+                      },
+    "FixedPasswordWarning":  {
+                                 "One":  "Kalıcı şifre sızabilir; dikkatli kullanın, mümkünse tek kullanımlık şifre seçin"
+                             },
+    "ExpireTime":  {
+                       "One":  "Geçerlilik Süresi"
+                   },
+    "ShareByWebClient":  {
+                             "One":  "Web ile Paylaş"
+                         },
+    "Minutes":  {
+                    "One":  "{param} dakika",
+                    "Other":  "{param} dakika"
+                },
+    "Hours":  {
+                  "One":  "{param} saat",
+                  "Other":  "{param} saat"
+              },
+    "Days":  {
+                 "One":  "{param} gün",
+                 "Other":  "{param} gün"
+             },
+    "Weeks":  {
+                  "One":  "{param} hafta",
+                  "Other":  "{param} hafta"
+              },
+    "Months":  {
+                   "One":  "{param} ay",
+                   "Other":  "{param} ay"
+               },
+    "Forever":  {
+                    "One":  "Süresiz"
+                },
+    "Error":  {
+                  "One":  "Hata"
+              },
+    "IDNotExist":  {
+                       "One":  "ID bulunamadı"
+                   },
+    "RemoteDesktopOffline":  {
+                                 "One":  "Uzak bilgisayar çevrimdışı"
+                             },
+    "KeyMismatch":  {
+                        "One":  "Anahtar uyuşmuyor"
+                    },
+    "KeyOveruse":  {
+                       "One":  "Anahtar aşırı kullanıldı"
+                   },
+    "Link":  {
+                 "One":  "Bağlantı"
+             },
+    "CopySuccess":  {
+                        "One":  "Kopyalandı"
+                    },
+    "CopyFailed":  {
+                       "One":  "Kopyalanamadı"
+                   },
+    "Timeout":  {
+                    "One":  "Zaman aşımı"
+                },
+    "AuditConnLog":  {
+                         "One":  "Bağlantı Kayıtları"
+                     },
+    "Peer":  {
+                 "One":  "Cihaz",
+                 "Other":  "Cihazlar"
+             },
+    "FromPeer":  {
+                     "One":  "Bağlanan Cihaz"
+                 },
+    "FromName":  {
+                     "One":  "Bağlanan Kişi"
+                 },
+    "CloseTime":  {
+                      "One":  "Bitiş Zamanı"
+                  },
+    "AuditFileLog":  {
+                         "One":  "Dosya Aktarım Kayıtları"
+                     },
+    "Common":  {
+                   "One":  "Genel"
+               },
+    "File":  {
+                 "One":  "Dosya"
+             },
+    "Num":  {
+                "One":  "Adet"
+            },
+    "Ip":  {
+               "One":  "IP"
+           },
+    "FileName":  {
+                     "One":  "Dosya Adı"
+                 },
+    "FileInfo":  {
+                     "One":  "Dosya Bilgisi"
+                 },
+    "Path":  {
+                 "One":  "Yol"
+             },
+    "IndexNum":  {
+                     "One":  "Sıra No"
+                 },
+    "ToRemote":  {
+                     "One":  "Uzağa"
+                 },
+    "ToLocal":  {
+                    "One":  "Yerele"
+                },
+    "AddressBookName":  {
+                            "One":  "Adres Defteri Adı"
+                        },
+    "AddRule":  {
+                    "One":  "Kural Ekle"
+                },
+    "ShareRules":  {
+                       "One":  "Paylaşım Kuralları"
+                   },
+    "Rule":  {
+                 "One":  "Kural"
+             },
+    "Read":  {
+                 "One":  "Okuma"
+             },
+    "ReadWrite":  {
+                      "One":  "Okuma ve Yazma"
+                  },
+    "FullControl":  {
+                        "One":  "Tam Yetki"
+                    },
+    "ShareTo":  {
+                    "One":  "Paylaşılan"
+                },
+    "MyAddressBook":  {
+                          "One":  "Adres Defterim"
+                      },
+    "AddressBook":  {
+                        "One":  "Adres Defteri"
+                    },
+    "AddressBookNameManage":  {
+                                  "One":  "Adres Defteri Adları"
+                              },
+    "MyAddressBookTips":  {
+                              "One":  "\"Adres Defterim\" sistemin varsayılanıdır, değiştirilemez ya da silinemez"
+                          },
+    "LastOnlineIp":  {
+                         "One":  "Son IP"
+                     },
+    "OldPassword":  {
+                        "One":  "Eski Şifre"
+                    },
+    "NewPasswordEqualOldPassword":  {
+                                        "One":  "Yeni şifre eskisiyle aynı olamaz"
+                                    },
+    "NewPassword":  {
+                        "One":  "Yeni Şifre"
+                    },
+    "ConfirmPassword":  {
+                            "One":  "Şifre Tekrar"
+                        },
+    "PasswordNotMatchConfirmPassword":  {
+                                            "One":  "Şifreler uyuşmuyor"
+                                        },
+    "ToLogin":  {
+                    "One":  "Girişe Dön"
+                },
+    "UserToken":  {
+                      "One":  "Oturumlar"
+                  },
+    "BatchAddToAB":  {
+                         "One":  "Toplu Adres Defterine Ekle"
+                     },
+    "BatchEditTags":  {
+                          "One":  "Toplu Etiket Düzenle"
+                      },
+    "User":  {
+                 "One":  "Kullanıcı"
+             },
+    "ShareRecord":  {
+                        "One":  "Paylaşım Kayıtları"
+                    },
+    "Second":  {
+                   "One":  "saniye"
+               },
+    "Captcha":  {
+                    "One":  "Doğrulama Kodu"
+                },
+    "ServerCmd":  {
+                      "One":  "Sunucu Komutları"
+                  },
+    "Simple":  {
+                   "One":  "Basit"
+               },
+    "Advanced":  {
+                     "One":  "Gelişmiş"
+                 },
+    "Available":  {
+                      "One":  "Kullanılabilir"
+                  },
+    "NotAvailable":  {
+                         "One":  "Kullanılamaz"
+                     },
+    "ServerCmdTips":  {
+                          "One":  "Bu özellik deneyseldir. Panel ve bağlantı sunucularının aynı bilgisayarda çalışması gerekir. Ayrıntı: {wiki}"
+                      },
+    "Refresh":  {
+                    "One":  "Yenile"
+                },
+    "Save":  {
+                 "One":  "Kaydet"
+             },
+    "SendCustom":  {
+                       "One":  "Özel Komut Gönder"
+                   },
+    "Send":  {
+                 "One":  "Gönder"
+             },
+    "SendCmd":  {
+                    "One":  "Komut Gönder"
+                },
+    "Result":  {
+                   "One":  "Sonuç"
+               },
+    "DeviceGroupManage":  {
+                              "One":  "Cihaz Grupları"
+                          },
+    "Drop file here or click to upload":  {
+                                              "One":  "Dosyayı buraya bırakın ya da tıklayıp seçin"
+                                          },
+    "Please upload csv file":  {
+                                   "One":  "Lütfen CSV dosyası yükleyin"
+                               },
+    "Columns":  {
+                    "One":  "Sütunlar"
+                },
+    "You can reference export file":  {
+                                          "One":  "Dışa aktarılan dosyayı örnek alabilirsiniz"
+                                      },
+    "Remark":  {
+                   "One":  "Not"
+               }
+}
