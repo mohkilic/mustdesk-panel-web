@@ -43,6 +43,27 @@ body {
   }
 }
 
+// MustDesk: compact, readable tables.
+.el-card {
+  border-radius: 8px;
+}
+
+.el-table {
+  font-size: 13px;
+
+  th.el-table__cell {
+    font-weight: 600;
+    background-color: var(--el-fill-color-light);
+  }
+
+  .el-button {
+    height: 26px;
+    padding: 4px 10px;
+    font-size: 12px;
+    margin: 2px 3px !important;
+  }
+}
+
 html.dark {
   /* 自定义深色背景颜色 */
   //--el-bg-color: #626aef;

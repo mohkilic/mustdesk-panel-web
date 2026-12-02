@@ -33,7 +33,7 @@ export const useAppStore = defineStore({
       lang: defaultLang,
       locale: langs[defaultLang] ? langs[defaultLang] : langs['en'],
       appConfig: {
-        web_client: 1,
+        web_client: 0,
       },
       rustdeskConfig: {
         'id_server': '',
@@ -65,7 +65,7 @@ export const useAppStore = defineStore({
     getAppConfig () {
       console.log('getAppConfig')
       return app().then(res => {
-        this.setting.appConfig = res.data
+        this.setting.appConfig = { ...res.data, web_client: 0 }
       })
     },
     getAdminConfig () {

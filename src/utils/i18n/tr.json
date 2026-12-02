@@ -72,7 +72,7 @@
                      "One":  "Bilgisayar Adı"
                  },
     "Alias":  {
-                  "One":  "Takma Ad"
+                  "One":  "Görünen Ad"
               },
     "Hash":  {
                  "One":  "Şifre Özeti"
@@ -275,7 +275,7 @@
                    "One":  "Dışa Aktar"
                },
     "AddToAddressBook":  {
-                             "One":  "Adres Defterine Ekle"
+                             "One":  "Listeye Ekle"
                          },
     "BatchDelete":  {
                         "One":  "Toplu Sil"
@@ -340,7 +340,7 @@
                        "One":  "Anahtar aşırı kullanıldı"
                    },
     "Link":  {
-                 "One":  "Bağlantı"
+                 "One":  "Bağlan"
              },
     "CopySuccess":  {
                         "One":  "Kopyalandı"
