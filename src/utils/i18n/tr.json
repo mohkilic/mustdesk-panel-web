@@ -30,7 +30,7 @@
                            "One":  "Şifre Değiştir"
                        },
     "Userinfo":  {
-                     "One":  "Kullanıcı Bilgileri"
+                     "One":  "Profilim"
                  },
     "ParamRequired":  {
                           "One":  "{param} zorunludur"
@@ -201,19 +201,19 @@
                  "One":  "Bilgilerim"
              },
     "AddressBooks":  {
-                         "One":  "Adres Defterleri"
+                         "One":  "Müşterilerim"
                      },
     "System":  {
-                   "One":  "Sistem Yönetimi"
+                   "One":  "Yönetim"
                },
     "PeerManage":  {
-                       "One":  "Cihazlar"
+                       "One":  "Tüm Cihazlar"
                    },
     "AddressBookManage":  {
-                              "One":  "Adres Defterleri"
+                              "One":  "Tüm Müşteri Kayıtları"
                           },
     "GroupManage":  {
-                        "One":  "Gruplar"
+                        "One":  "Ekipler"
                     },
     "UserManage":  {
                        "One":  "Kullanıcılar"
@@ -225,13 +225,13 @@
                      "One":  "Kullanıcı Düzenle"
                  },
     "TagsManage":  {
-                       "One":  "Etiketler"
+                       "One":  "Tüm Etiketler"
                    },
     "OauthManage":  {
-                        "One":  "Harici Giriş"
+                        "One":  "Harici Giriş (OAuth)"
                     },
     "LoginLog":  {
-                     "One":  "Giriş Kayıtları"
+                     "One":  "Giriş Geçmişi"
                  },
     "LastOnlineTime":  {
                            "One":  "Son Çevrimiçi"
@@ -401,7 +401,7 @@
                     "One":  "Yerele"
                 },
     "AddressBookName":  {
-                            "One":  "Adres Defteri Adı"
+                            "One":  "Müşteri Listesi"
                         },
     "AddRule":  {
                     "One":  "Kural Ekle"
@@ -431,7 +431,7 @@
                         "One":  "Adres Defteri"
                     },
     "AddressBookNameManage":  {
-                                  "One":  "Adres Defteri Adları"
+                                  "One":  "Tüm Müşteri Listeleri"
                               },
     "MyAddressBookTips":  {
                               "One":  "\"Adres Defterim\" sistemin varsayılanıdır, değiştirilemez ya da silinemez"
@@ -458,7 +458,7 @@
                     "One":  "Girişe Dön"
                 },
     "UserToken":  {
-                      "One":  "Oturumlar"
+                      "One":  "Açık Oturumlar"
                   },
     "BatchAddToAB":  {
                          "One":  "Toplu Adres Defterine Ekle"
@@ -470,7 +470,7 @@
                  "One":  "Kullanıcı"
              },
     "ShareRecord":  {
-                        "One":  "Paylaşım Kayıtları"
+                        "One":  "Paylaşılan Bağlantılar"
                     },
     "Second":  {
                    "One":  "saniye"
@@ -531,5 +531,8 @@
                                       },
     "Remark":  {
                    "One":  "Not"
+               },
+    "MyPeer":  {
+                   "One":  "Cihazlarım"
                }
 }

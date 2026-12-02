@@ -20,7 +20,7 @@ const langs = {
   'zh-TW': { name: '中文繁体', value: zhTw, sideBarWidth: '210px' },
   'tr': { name: 'Türkçe', value: trLocale, sideBarWidth: '250px' },
 }
-const defaultLang = localStorage.getItem('lang') || 'tr'
+const defaultLang = 'tr'
 export const useAppStore = defineStore({
   id: 'App',
   state: () => ({
