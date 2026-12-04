@@ -35,6 +35,9 @@
       <el-form-item :label="T('Remark')" prop="remark">
           <el-input v-model="form.remark"></el-input>
       </el-form-item>
+      <el-form-item label="Yetkiler" prop="restrictions">
+        <mustdeskPermissions v-model="form.restrictions" :is-admin="form.is_admin === true"></mustdeskPermissions>
+      </el-form-item>
       <el-form-item>
         <el-button @click="cancel">{{ T('Cancel') }}</el-button>
         <el-button @click="submit" type="primary">{{ T('Submit') }}</el-button>
@@ -48,6 +51,7 @@
   import { useGetDetail, useSubmit } from '@/views/user/composables/edit'
   import { ENABLE_STATUS, DISABLE_STATUS } from '@/utils/common_options'
   import { T } from '@/utils/i18n'
+  import mustdeskPermissions from '@/views/user/mustdeskPermissions.vue'
 
   const route = useRoute()
   const { form, item, getDetail, groupsList } = useGetDetail(route.params.id)
