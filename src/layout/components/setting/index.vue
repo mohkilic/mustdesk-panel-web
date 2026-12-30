@@ -3,6 +3,7 @@
     <div class="menu-item">
       <el-switch
           v-model="isDark"
+          :title="isDark ? 'Açık görünüme geç' : 'Koyu görünüme geç'"
           style="--el-switch-on-color:#18222c"
       >
         <template #active-action>
@@ -29,6 +30,7 @@
 
       <template #dropdown>
         <el-dropdown-menu>
+          <el-dropdown-item @click="$router.push('/my/info')">{{ T('Userinfo') }}</el-dropdown-item>
           <el-dropdown-item @click="showChangePwd">{{ T('ChangePassword') }}</el-dropdown-item>
           <el-dropdown-item @click="logout">{{ T('Logout') }}</el-dropdown-item>
         </el-dropdown-menu>
@@ -83,7 +85,8 @@
   }
 
   .title {
-    color: #fff;
+    color: var(--el-text-color-primary);
+    cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: space-around;

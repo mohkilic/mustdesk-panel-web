@@ -20,9 +20,9 @@
           </el-select>
         </el-form-item>
         <el-form-item>
-          <el-button type="primary" @click="handlerQuery">{{ T('Filter') }}</el-button>
-          <el-button type="success" @click="toExport">{{ T('Export') }}</el-button>
-          <!--          <el-button type="danger" @click="toBatchDelete">{{ T('BatchDelete') }}</el-button>-->
+          <el-button icon="el-icon-search" @click="handlerQuery">{{ T('Filter') }}</el-button>
+          <el-button icon="el-icon-download" @click="toExport">{{ T('Export') }}</el-button>
+          <!--          <el-button type="danger" plain icon="el-icon-delete" @click="toBatchDelete">{{ T('BatchDelete') }}</el-button>-->
           <el-button type="primary" @click="toBatchAddToAB">{{ T('BatchAddToAB') }}</el-button>
 
         </el-form-item>

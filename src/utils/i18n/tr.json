@@ -48,7 +48,7 @@
                    "One":  "Bağla"
                },
     "Confirm?":  {
-                     "One":  "{param} onaylıyor musunuz?"
+                     "One":  "\"{param}\" işlemini onaylıyor musunuz?"
                  },
     "Cancel":  {
                    "One":  "İptal"
@@ -63,7 +63,7 @@
                     "One":  "İşlemler"
                 },
     "Filter":  {
-                   "One":  "Filtrele"
+                   "One":  "Ara"
                },
     "Add":  {
                 "One":  "Ekle"
@@ -78,7 +78,7 @@
                  "One":  "Şifre Özeti"
              },
     "Tags":  {
-                 "One":  "Etiketler"
+                 "One":  "Firma"
              },
     "Edit":  {
                  "One":  "Düzenle"
@@ -87,16 +87,16 @@
                    "One":  "Sil"
                },
     "Create":  {
-                   "One":  "Oluştur"
+                   "One":  "Yeni Kayıt"
                },
     "Update":  {
-                   "One":  "Güncelle"
+                   "One":  "Düzenle"
                },
     "LoginName":  {
                       "One":  "Giriş Adı"
                   },
     "Submit":  {
-                   "One":  "Gönder"
+                   "One":  "Kaydet"
                },
     "OperationSuccess":  {
                              "One":  "İşlem başarılı"
@@ -111,7 +111,7 @@
                   "One":  "Renk"
               },
     "CreatedAt":  {
-                      "One":  "Oluşturulma"
+                      "One":  "Tarih"
                   },
     "UpdatedAt":  {
                       "One":  "Güncellenme"
@@ -132,7 +132,7 @@
                  "One":  "Tür"
              },
     "Group":  {
-                  "One":  "Grup"
+                  "One":  "Ekip"
               },
     "CommonGroup":  {
                         "One":  "Normal Grup"
@@ -156,7 +156,7 @@
                             "One":  "Kullanıcı Adres Defteri"
                         },
     "IsAdmin":  {
-                    "One":  "Yönetici mi"
+                    "One":  "Yönetici yetkisi"
                 },
     "PleaseInputNewPassword":  {
                                    "One":  "Lütfen yeni şifreyi girin"
@@ -201,7 +201,7 @@
                  "One":  "Bilgilerim"
              },
     "AddressBooks":  {
-                         "One":  "Müşterilerim"
+                         "One":  "Kendi Müşterilerim"
                      },
     "System":  {
                    "One":  "Yönetim"
@@ -210,22 +210,22 @@
                        "One":  "Tüm Cihazlar"
                    },
     "AddressBookManage":  {
-                              "One":  "Tüm Müşteri Kayıtları"
+                              "One":  "Müşteri Bilgisayarları"
                           },
     "GroupManage":  {
                         "One":  "Ekipler"
                     },
     "UserManage":  {
-                       "One":  "Kullanıcılar"
+                       "One":  "Teknisyen Hesapları"
                    },
     "UserAdd":  {
-                    "One":  "Kullanıcı Ekle"
+                    "One":  "Yeni Teknisyen Hesabı"
                 },
     "UserEdit":  {
-                     "One":  "Kullanıcı Düzenle"
+                     "One":  "Hesabı Düzenle"
                  },
     "TagsManage":  {
-                       "One":  "Tüm Etiketler"
+                       "One":  "Firmalar"
                    },
     "OauthManage":  {
                         "One":  "Harici Giriş (OAuth)"
@@ -278,7 +278,7 @@
                              "One":  "Listeye Ekle"
                          },
     "BatchDelete":  {
-                        "One":  "Toplu Sil"
+                        "One":  "Seçilenleri sil"
                     },
     "PleaseSelectData":  {
                              "One":  "Lütfen kayıt seçin"
@@ -359,22 +359,22 @@
                  "Other":  "Cihazlar"
              },
     "FromPeer":  {
-                     "One":  "Bağlanan Cihaz"
+                     "One":  "Bağlanan bilgisayar"
                  },
     "FromName":  {
-                     "One":  "Bağlanan Kişi"
+                     "One":  "Bağlanan kişi"
                  },
     "CloseTime":  {
-                      "One":  "Bitiş Zamanı"
+                      "One":  "Bitiş"
                   },
     "AuditFileLog":  {
-                         "One":  "Dosya Aktarım Kayıtları"
+                         "One":  "Dosya Aktarımları"
                      },
     "Common":  {
-                   "One":  "Genel"
+                   "One":  "Uzak masaüstü"
                },
     "File":  {
-                 "One":  "Dosya"
+                 "One":  "Dosya aktarımı"
              },
     "Num":  {
                 "One":  "Adet"
@@ -407,19 +407,19 @@
                     "One":  "Kural Ekle"
                 },
     "ShareRules":  {
-                       "One":  "Paylaşım Kuralları"
+                       "One":  "Kimler görsün?"
                    },
     "Rule":  {
-                 "One":  "Kural"
+                 "One":  "Yetki"
              },
     "Read":  {
-                 "One":  "Okuma"
+                 "One":  "Sadece bağlansın"
              },
     "ReadWrite":  {
-                      "One":  "Okuma ve Yazma"
+                      "One":  "Bağlansın ve düzenlesin"
                   },
     "FullControl":  {
-                        "One":  "Tam Yetki"
+                        "One":  "Tam yetki (silme ve paylaşma dahil)"
                     },
     "ShareTo":  {
                     "One":  "Paylaşılan"
@@ -431,7 +431,7 @@
                         "One":  "Adres Defteri"
                     },
     "AddressBookNameManage":  {
-                                  "One":  "Tüm Müşteri Listeleri"
+                                  "One":  "Listeler ve Paylaşım"
                               },
     "MyAddressBookTips":  {
                               "One":  "\"Adres Defterim\" sistemin varsayılanıdır, değiştirilemez ya da silinemez"
@@ -461,7 +461,7 @@
                       "One":  "Açık Oturumlar"
                   },
     "BatchAddToAB":  {
-                         "One":  "Toplu Adres Defterine Ekle"
+                         "One":  "Seçilenleri listeye ekle"
                      },
     "BatchEditTags":  {
                           "One":  "Toplu Etiket Düzenle"
@@ -534,5 +534,19 @@
                },
     "MyPeer":  {
                    "One":  "Cihazlarım"
-               }
+               },
+    "Home": { "One": "Ana Sayfa" },
+    "Help": { "One": "Yardım" },
+    "Email": { "One": "E-posta" },
+    "Id": { "One": "ID" },
+    "Cpu": { "One": "İşlemci" },
+    "Import": { "One": "İçe Aktar" },
+    "Information": { "One": "Cihaz bilgisi" },
+    "More": { "One": "Devamı" },
+    "Size": { "One": "Boyut" },
+    "Success": { "One": "İşlem başarılı" },
+    "Token": { "One": "Oturum" },
+    "View": { "One": "Görüntüle" },
+    "or login in with": { "One": "ya da" },
+    "Bind": { "One": "Bağla" }
 }

@@ -1,72 +1,53 @@
 <template>
-  <el-icon class="ex-icon" @click="expandOrFoldSlider">
-    <el-icon-expand v-if="setting.sideIsCollapse"></el-icon-expand>
-    <el-icon-fold v-else></el-icon-fold>
-  </el-icon>
-  <div class="header-logo">
-    <img :src="setting.logo" alt="" class="logo">
-    <div class="title">{{setting.title}}</div>
-  </div>
+  <button class="ex-icon" type="button" :title="setting.sideIsCollapse ? 'Menüyü aç' : 'Menüyü daralt'" @click="appStore.sideCollapse()">
+    <el-icon :size="20">
+      <el-icon-expand v-if="setting.sideIsCollapse"></el-icon-expand>
+      <el-icon-fold v-else></el-icon-fold>
+    </el-icon>
+  </button>
+  <el-input v-if="isAdmin" v-model="q" class="search" clearable placeholder="Müşteri ara: firma, bilgisayar adı ya da ID"
+            @keyup.enter="search">
+    <template #prefix><el-icon><el-icon-search/></el-icon></template>
+  </el-input>
   <Setting></Setting>
 </template>
 
-<script>
-  import { defineComponent, computed } from 'vue'
-  import HeaderMenu from '@/layout/components/menu/index.vue'
+<script setup>
+  import { computed, ref } from 'vue'
+  import { useRouter } from 'vue-router'
   import Setting from '@/layout/components/setting/index.vue'
   import { useAppStore } from '@/store/app'
-  import GTags from '@/layout/components/tags/index.vue'
+  import { useUserStore } from '@/store/user'
 
-  export default defineComponent({
-    name: 'LayerHeader',
-    created () {
-    },
-    components: { HeaderMenu, Setting, GTags },
-    watch: {},
-    setup (props) {
-      const appStore = useAppStore()
-      const setting = computed(() => appStore.setting)
-      const expandOrFoldSlider = () => {
-        appStore.sideCollapse()
-      }
-      return {
-        setting,
-        expandOrFoldSlider,
-      }
-    },
+  const appStore = useAppStore()
+  const setting = computed(() => appStore.setting)
+  const isAdmin = computed(() => useUserStore().route_names.includes('*'))
 
-  })
+  const router = useRouter()
+  const q = ref('')
+  const search = () => {
+    router.push({ name: 'UserAddressBook', query: q.value ? { q: q.value.trim() } : {} })
+  }
 </script>
 
 <style scoped lang="scss">
-  .ex-icon {
-    height: 100%;
-    display: flex;
-    align-items: center;
-    margin-right: 10px;
-    font-size: 16px;
-    cursor: pointer;
+.ex-icon {
+  display: flex;
+  align-items: center;
+  margin-right: 16px;
+  padding: 6px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: var(--el-text-color-regular);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--el-fill-color-light);
   }
+}
 
-  .header-logo {
-    display: flex;
-    height: 100%;
-    align-items: center;
-
-    .title {
-      display: block;
-      margin-left: 10px;
-    }
-
-    .logo {
-      display: block;
-      width: 30px;
-      height: 30px;
-    }
-  }
-
-
-</style>
-<style lang="scss">
-
+.search {
+  max-width: 420px;
+}
 </style>

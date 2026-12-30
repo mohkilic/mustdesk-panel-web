@@ -38,9 +38,9 @@ export function jsonToCsv (data) {
   let keys = Object.keys(data[0])
   csv += keys.join(',') + '\n'
   data.forEach(row => {
-    csv += keys.map(key => `"${row[key].toString().replaceAll('"', '""')}"`).join(',') + '\n'
+    csv += keys.map(key => `"${String(row[key] ?? '').replaceAll('"', '""')}"`).join(',') + '\n'
   })
-  return new Blob([csv], { type: 'text/csv' })
+  return new Blob(['\ufeff' + csv], { type: 'text/csv' })
 }
 
 export function downBlob (blob, filename) {

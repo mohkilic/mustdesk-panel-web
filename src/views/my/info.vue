@@ -1,8 +1,5 @@
 <template>
   <div>
-    <el-card shadow="hover" style="margin-bottom: 20px">
-      <div v-html="html"></div>
-    </el-card>
     <el-card :title="T('Userinfo')" shadow="hover">
       <el-form class="info-form" ref="form" label-width="120px" label-suffix=":">
         <el-form-item :label="T('Username')">
@@ -12,7 +9,7 @@
           <div>{{ userStore.email }}</div>
         </el-form-item>
         <el-form-item :label="T('Password')" prop="password">
-          <el-button type="danger" @click="showChangePwd">{{ T('ChangePassword') }}</el-button>
+          <el-button type="primary" plain @click="showChangePwd">{{ T('ChangePassword') }}</el-button>
         </el-form-item>
         <el-form-item label="OIDC" v-if="oidcData.length">
           <el-table :data="oidcData" border fit>
@@ -39,16 +36,13 @@
 
 <script setup>
   import changePwdDialog from '@/components/changePwdDialog.vue'
-  import { computed, ref } from 'vue'
+  import { ref } from 'vue'
   import { useUserStore } from '@/store/user'
-  import { useAppStore } from '@/store/app'
   import { bind, unbind } from '@/api/oauth'
   import { myOauth } from '@/api/user'
   import { ElMessageBox } from 'element-plus'
   import { T } from '@/utils/i18n'
-  import { marked } from 'marked'
 
-  const appStore = useAppStore()
   const userStore = useUserStore()
   const changePwdVisible = ref(false)
   const showChangePwd = () => {
@@ -86,14 +80,12 @@
 
   }
 
-  const html = computed(_ => marked(appStore.setting.hello||''))
 
 </script>
 
 <style scoped lang="scss">
 .info-form {
-  width: 600px;
-  margin: 0 auto;
+  max-width: 600px;
 
 }
 </style>

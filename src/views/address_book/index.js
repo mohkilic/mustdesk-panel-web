@@ -31,6 +31,7 @@ export function useRepositories (api_type = 'my') {
     username: null,
     hostname: null,
     collection_id: null,
+    q: null,
   })
 
   const getList = async () => {

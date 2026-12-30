@@ -95,17 +95,19 @@
   justify-content: center;
   align-items: center;
   height: 100vh;
-  background-color: #2d3a4b;
+  background: linear-gradient(150deg, #0f1c36, #1d3a7a);
   padding: 20px;
   box-sizing: border-box;
 }
 
 .login-card {
-  width: 360px;
-  background-color: #283342;
-  padding: 40px;
-  border-radius: 8px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  width: 380px;
+  max-width: 100%;
+  box-sizing: border-box;
+  background: var(--el-bg-color);
+  padding: 36px 40px 28px;
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(3, 10, 30, .35);
   text-align: center;
 }
 
@@ -132,26 +134,10 @@ h1 {
 }
 
 .login-logo {
-  width: 80px;
-  height: 80px;
-  margin: 0 auto 20px;
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 14px;
   display: block;
 }
 
-.el-form-item {
-  ::v-deep(.el-form-item__label) {
-    color: #fff;
-  }
-
-  .el-input {
-    ::v-deep(.el-input__wrapper) {
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      background: transparent;
-    }
-
-    ::v-deep(input) {
-      color: #fff;
-    }
-  }
-}
 </style>

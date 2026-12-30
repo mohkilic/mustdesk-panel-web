@@ -13,9 +13,9 @@
           </el-select>
         </el-form-item>
         <el-form-item>
-          <el-button type="primary" @click="handlerQuery">{{ T('Filter') }}</el-button>
-          <el-button type="danger" @click="toBatchDelete">{{ T('BatchDelete') }}</el-button>
-          <el-button type="success" @click="toExport">{{ T('Export') }}</el-button>
+          <el-button icon="el-icon-search" @click="handlerQuery">{{ T('Filter') }}</el-button>
+          <el-button type="danger" plain icon="el-icon-delete" @click="toBatchDelete">{{ T('BatchDelete') }}</el-button>
+          <el-button icon="el-icon-download" @click="toExport">{{ T('Export') }}</el-button>
         </el-form-item>
       </el-form>
     </el-card>
@@ -28,18 +28,21 @@
             <span v-if="row.user_id"> <el-tag>{{ allUsers?.find(u => u.id === row.user_id)?.username }}</el-tag> </span>
           </template>
         </el-table-column>
-        <el-table-column prop="client" label="client" align="center" width="120"/>
+        <el-table-column label="Program" align="center" width="150">
+          <template #default="{row}">{{ row.client === 'webadmin' ? 'Yönetim paneli' : 'MustDesk Teknik' }}</template>
+        </el-table-column>
         <el-table-column prop="peer.id" :label="T('Peer')" align="center">
           <template #default="{row}">
-            {{ row.device_id ? row.device_id : peer?.id }}
+            {{ row.device_id || '-' }}
           </template>
         </el-table-column>
-        <el-table-column prop="uuid" label="uuid" align="center"/>
-        <el-table-column prop="ip" label="ip" align="center" width="150"/>
-        <el-table-column prop="type" label="type" align="center" width="100"/>
-        <el-table-column prop="platform" label="Platform/UA" align="center" width="120" show-overflow-tooltip/>
+        <el-table-column prop="ip" label="IP" align="center" width="150"/>
+        <el-table-column label="Giriş türü" align="center" width="130">
+          <template #default="{row}">{{ row.type === 'oauth' ? 'Harici hesap' : 'Şifre' }}</template>
+        </el-table-column>
+        <el-table-column prop="platform" label="Sistem" align="center" width="120" show-overflow-tooltip/>
         <el-table-column prop="created_at" :label="T('CreatedAt')" align="center"/>
-        <el-table-column :label="T('Actions')" align="center" width="400">
+        <el-table-column :label="T('Actions')" align="center" width="150">
           <template #default="{row}">
             <el-button type="danger" @click="del(row)">{{ T('Delete') }}</el-button>
           </template>

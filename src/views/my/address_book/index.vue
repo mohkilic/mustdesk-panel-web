@@ -18,8 +18,8 @@
           <el-input v-model="listQuery.hostname" clearable></el-input>
         </el-form-item>
         <el-form-item>
-          <el-button type="primary" @click="handlerQuery">{{ T('Filter') }}</el-button>
-          <el-button type="danger" @click="toAdd">{{ T('Add') }}</el-button>
+          <el-button icon="el-icon-search" @click="handlerQuery">{{ T('Filter') }}</el-button>
+          <el-button type="primary" icon="el-icon-plus" @click="toAdd">{{ T('Add') }}</el-button>
           <el-button type="primary" @click="showBatchEditTags">{{ T('BatchEditTags') }}</el-button>
         </el-form-item>
       </el-form>
@@ -91,9 +91,6 @@
         </el-form-item>
         <el-form-item :label="T('Alias')" prop="alias">
           <el-input v-model="formData.alias"></el-input>
-        </el-form-item>
-        <el-form-item :label="T('Hash')" prop="hash">
-          <el-input v-model="formData.hash"></el-input>
         </el-form-item>
         <el-form-item :label="T('Hostname')" prop="hostname">
           <el-input v-model="formData.hostname"></el-input>

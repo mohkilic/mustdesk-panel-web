@@ -3,26 +3,25 @@
     <el-card class="list-query" shadow="hover">
       <el-form inline label-width="80px">
         <el-form-item>
-          <el-button type="primary" @click="handlerQuery">{{ T('Filter') }}</el-button>
-          <el-button type="danger" @click="toBatchDelete">{{ T('BatchDelete') }}</el-button>
+          <el-button icon="el-icon-search" @click="handlerQuery">{{ T('Filter') }}</el-button>
+          <el-button type="danger" plain icon="el-icon-delete" @click="toBatchDelete">{{ T('BatchDelete') }}</el-button>
         </el-form-item>
       </el-form>
     </el-card>
     <el-card class="list-body" shadow="hover">
       <el-table :data="listRes.list" v-loading="listRes.loading" border @selection-change="handleSelectionChange">
         <el-table-column type="selection" align="center" width="50"/>
-        <el-table-column prop="client" label="client" align="center" width="120"/>
+        <el-table-column prop="client" label="Program" align="center" width="120"/>
         <el-table-column prop="peer.id" :label="T('Peer')" align="center">
           <template #default="{row}">
             {{ row.device_id ? row.device_id : peer?.id }}
           </template>
         </el-table-column>
-        <el-table-column prop="uuid" label="uuid" align="center"/>
-        <el-table-column prop="ip" label="ip" align="center" width="150"/>
-        <el-table-column prop="type" label="type" align="center" width="100"/>
-        <el-table-column prop="platform" label="Platform/UA" align="center" width="120" show-overflow-tooltip/>
+        <el-table-column prop="ip" label="IP" align="center" width="150"/>
+        <el-table-column prop="type" label="Giriş türü" align="center" width="100"/>
+        <el-table-column prop="platform" label="Sistem" align="center" width="120" show-overflow-tooltip/>
         <el-table-column prop="created_at" :label="T('CreatedAt')" align="center"/>
-        <el-table-column :label="T('Actions')" align="center" width="400">
+        <el-table-column :label="T('Actions')" align="center" width="150">
           <template #default="{row}">
             <el-button type="danger" @click="del(row)">{{ T('Delete') }}</el-button>
           </template>

@@ -1,15 +1,13 @@
 <template>
   <div>
     <el-card class="list-query" shadow="hover">
-      <el-form inline label-width="60px">
-        <el-form-item label="ID">
-          <el-input v-model="listQuery.id" clearable/>
+      <el-form inline @submit.prevent="handlerQuery">
+        <el-form-item>
+          <el-input v-model="listQuery.q" clearable style="width: 300px" placeholder="ID, bilgisayar adı, kullanıcı ya da IP"
+                    @clear="handlerQuery" @keyup.enter="handlerQuery"/>
         </el-form-item>
-        <el-form-item :label="T('Hostname')">
-          <el-input v-model="listQuery.hostname" clearable/>
-        </el-form-item>
-        <el-form-item :label="T('LastOnlineTime')" label-width="100px">
-          <el-select v-model="listQuery.time_ago" clearable>
+        <el-form-item :label="T('LastOnlineTime')">
+          <el-select v-model="listQuery.time_ago" clearable placeholder="Hepsi" @change="handlerQuery">
             <el-option
                 v-for="item in timeFilters"
                 :key="item.value"
@@ -19,16 +17,10 @@
             ></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item :label="T('Username')">
-          <el-input v-model="listQuery.username" clearable/>
-        </el-form-item>
-        <el-form-item label="IP">
-          <el-input v-model="listQuery.ip" clearable/>
-        </el-form-item>
         <el-form-item>
-          <el-button type="primary" @click="handlerQuery">{{ T('Filter') }}</el-button>
-          <el-button type="danger" @click="toAdd">{{ T('Add') }}</el-button>
-          <el-button type="success" @click="toExport">{{ T('Export') }}</el-button>
+          <el-button icon="el-icon-search" @click="handlerQuery">{{ T('Filter') }}</el-button>
+          <el-button type="primary" icon="el-icon-plus" @click="toAdd">{{ T('Add') }}</el-button>
+          <el-button icon="el-icon-download" @click="toExport">{{ T('Export') }}</el-button>
           <el-popover :visible="showImport" placement="bottom" :width="600">
             <el-upload
                 class="upload-demo"
@@ -53,20 +45,20 @@
             </el-upload>
             <el-button @click="showImport=false" type="primary">{{ T('Cancel') }}</el-button>
             <template #reference>
-              <el-button @click="showImport=true" type="danger" :icon="ArrowDown">{{ T('Import') }}</el-button>
+              <el-button @click="showImport=true" icon="el-icon-upload2">{{ T('Import') }}</el-button>
             </template>
           </el-popover>
-          <el-button type="danger" @click="toBatchDelete">{{ T('BatchDelete') }}</el-button>
-          <el-button type="primary" @click="toBatchAddToAB">{{ T('BatchAddToAB') }}</el-button>
+          <el-button type="danger" plain icon="el-icon-delete" @click="toBatchDelete">{{ T('BatchDelete') }}</el-button>
+          <el-button @click="toBatchAddToAB">{{ T('BatchAddToAB') }}</el-button>
         </el-form-item>
       </el-form>
     </el-card>
     <el-card class="list-body" shadow="hover">
       <div style="text-align: right; margin-bottom: 10px">
-        <el-button :icon="Setting" @click="showColumnSetting"></el-button>
+        <el-button :icon="Setting" @click="showColumnSetting">Sütunlar</el-button>
       </div>
 
-      <el-table :data="listRes.list" v-loading="listRes.loading" border size="small" @selection-change="handleSelectionChange">
+      <el-table :data="listRes.list" v-loading="listRes.loading" border @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center"/>
         <template v-for="c in visibleColumns.filter(cc => cc.visible)" :key="c">
           <el-table-column v-if="c.name==='id'" prop="id" label="ID" align="center" width="150">
@@ -75,14 +67,12 @@
             </template>
           </el-table-column>
           <el-table-column v-if="c.name==='cpu'" prop="cpu" label="CPU" align="center" width="100" show-overflow-tooltip/>
-          <el-table-column v-if="c.name==='hostname'" prop="hostname" :label="T('Hostname')" align="center" width="120"/>
+          <el-table-column v-if="c.name==='hostname'" prop="hostname" :label="T('Hostname')" align="center" min-width="150" show-overflow-tooltip/>
           <el-table-column v-if="c.name==='memory'" prop="memory" :label="T('Memory')" align="center" width="120"/>
-          <el-table-column v-if="c.name==='os'" prop="os" :label="T('Os')" align="center" width="120" show-overflow-tooltip/>
+          <el-table-column v-if="c.name==='os'" prop="os" :label="T('Os')" align="center" min-width="170" show-overflow-tooltip/>
           <el-table-column v-if="c.name==='last_online_time'" prop="last_online_time" :label="T('LastOnlineTime')" align="center" min-width="120">
             <template #default="{row}">
-              <div class="last_oline_time">
-                <span> {{ row.last_online_time ? timeAgo(row.last_online_time * 1000) : '-' }}</span> <span class="dot" :class="{red: timeDis(row.last_online_time) >= 60, green: timeDis(row.last_online_time)< 60}"></span>
-              </div>
+              <online-status :time="row.last_online_time"/>
             </template>
           </el-table-column>
           <el-table-column v-if="c.name==='last_online_ip'" prop="last_online_ip" :label="T('LastOnlineIp')" align="center" min-width="120"/>
@@ -205,7 +195,7 @@
       </el-form>
     </el-dialog>
 
-    <el-dialog v-model="columnSettingVisible" title="Column Setting">
+    <el-dialog v-model="columnSettingVisible" title="Görünecek sütunlar">
       <div v-for="(row, key) in visibleColumns" :key="key" style="margin-bottom: 10px;display: flex;align-items: center">
         <div style="width: 200px">
           <el-checkbox v-model="row.visible" :label="true">{{ T(row.label) }}</el-checkbox>
@@ -236,7 +226,7 @@
   import { ElMessage, ElMessageBox } from 'element-plus'
   import { toWebClientLink } from '@/utils/webclient'
   import { T } from '@/utils/i18n'
-  import { timeAgo } from '@/utils/time'
+  import OnlineStatus from '@/components/onlineStatus.vue'
   import { jsonToCsv, downBlob } from '@/utils/file'
   import { loadAllUsers } from '@/global'
   import { useAppStore } from '@/store/app'
@@ -277,10 +267,7 @@
     page: 1,
     page_size: 10,
     time_ago: null,
-    id: '',
-    hostname: '',
-    username: '',
-    ip: '',
+    q: '',
   })
 
   const getList = async () => {
@@ -365,12 +352,6 @@
       formVisible.value = false
       getList()
     }
-  }
-
-  const timeDis = (time) => {
-    let now = new Date().getTime()
-    let after = new Date(time * 1000).getTime()
-    return (now - after) / 1000
   }
 
   const timeFilters = computed(() => [
@@ -528,26 +509,26 @@
   const columnSettingVisible = ref(false)
   const allColumns = ref([
     { name: 'id', visible: true, label: 'Id' },
-    { name: 'cpu', visible: true, label: 'Cpu' },
+    { name: 'cpu', visible: false, label: 'Cpu' },
     { name: 'hostname', visible: true, label: 'Hostname' },
-    { name: 'memory', visible: true, label: 'Memory' },
+    { name: 'memory', visible: false, label: 'Memory' },
     { name: 'os', visible: true, label: 'Os' },
     { name: 'last_online_time', visible: true, label: 'LastOnlineTime' },
     { name: 'last_online_ip', visible: true, label: 'LastOnlineIp' },
     { name: 'username', visible: true, label: 'Username' },
-    { name: 'group_id', visible: true, label: 'Group' },
-    { name: 'uuid', visible: true, label: 'Uuid' },
+    { name: 'group_id', visible: false, label: 'Group' },
+    { name: 'uuid', visible: false, label: 'Uuid' },
     { name: 'version', visible: true, label: 'Version' },
-    { name: 'alias', visible: true, label: 'Alias' },
-    { name: 'created_at', visible: true, label: 'CreatedAt' },
-    { name: 'updated_at', visible: true, label: 'UpdatedAt' },
+    { name: 'alias', visible: false, label: 'Alias' },
+    { name: 'created_at', visible: false, label: 'CreatedAt' },
+    { name: 'updated_at', visible: false, label: 'UpdatedAt' },
   ])
-  const visibleColumns = ref(JSON.parse(localStorage.getItem('peer_visible_columns')) || allColumns.value)
+  const visibleColumns = ref(JSON.parse(localStorage.getItem('mustdesk_peer_columns')) || allColumns.value)
   const showColumnSetting = () => {
     columnSettingVisible.value = true
   }
   const saveColumnSetting = () => {
-    localStorage.setItem('peer_visible_columns', JSON.stringify(visibleColumns.value))
+    localStorage.setItem('mustdesk_peer_columns', JSON.stringify(visibleColumns.value))
     ElMessage.success(T('OperationSuccess'))
     columnSettingVisible.value = false
   }
@@ -573,25 +554,4 @@
   --el-select-width: 180px;
 }
 
-.last_oline_time {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.dot {
-  width: 6px;
-  height: 6px;
-  display: block;
-  border-radius: 50%;
-  margin-left: 10px;
-
-  &.red {
-    background-color: red;
-  }
-
-  &.green {
-    background-color: green;
-  }
-}
 </style>

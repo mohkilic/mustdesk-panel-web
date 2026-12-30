@@ -32,31 +32,34 @@ const constantRoutes = [
   },
 ]
 export const asyncRoutes = [
-  // {
-  //   path: '/',
-  //   name: 'Index',
-  //   redirect: '/Home',
-  //   meta: { title: '首页', icon: 'house' },
-  //   component: () => import('@/layout/index.vue'),
-  //   children: [
-  //     {
-  //       path: '/Home',
-  //       name: 'Home',
-  //       meta: { title: '首页', icon: 'house' },
-  //       component: () => import('@/views/index/index.vue'),
-  //     },
-  //
-  //   ],
-  // },
   {
-    path: '/my',
-    name: 'My',
-    redirect: '/',
-    meta: { title: 'My', icon: 'UserFilled' },
+    path: '/',
+    name: 'Index',
     component: () => import('@/layout/index.vue'),
     children: [
       {
         path: '/',
+        name: 'Home',
+        meta: { title: 'Home', icon: 'HomeFilled' },
+        component: () => import('@/views/index/index.vue'),
+      },
+      {
+        path: '/help',
+        name: 'Help',
+        meta: { title: 'Help', icon: 'QuestionFilled' },
+        component: () => import('@/views/help/index.vue'),
+      },
+    ],
+  },
+  {
+    path: '/my',
+    name: 'My',
+    redirect: '/my/info',
+    meta: { title: 'My', icon: 'UserFilled' },
+    component: () => import('@/layout/index.vue'),
+    children: [
+      {
+        path: 'info',
         name: 'MyInfo',
         meta: { title: 'Userinfo', icon: 'User' /*keepAlive: true*/ },
         component: () => import('@/views/my/info.vue'),
@@ -109,19 +112,19 @@ export const asyncRoutes = [
       {
         path: 'peer',
         name: 'Peer',
-        meta: { title: 'PeerManage', icon: 'Monitor' /*keepAlive: true*/ },
+        meta: { title: 'PeerManage', icon: 'Platform' /*keepAlive: true*/ },
         component: () => import('@/views/peer/index.vue'),
       },
       {
         path: 'group',
         name: 'UserGroup',
-        meta: { title: 'GroupManage', icon: 'ChatRound' /*keepAlive: true*/ },
+        meta: { title: 'GroupManage', icon: 'OfficeBuilding' /*keepAlive: true*/ },
         component: () => import('@/views/group/index.vue'),
       },
       {
         path: 'deviceGroup',
         name: 'DeviceGroup',
-        meta: { title: 'DeviceGroupManage', icon: 'ChatRound' /*keepAlive: true*/ },
+        meta: { title: 'DeviceGroupManage', icon: 'Grid' /*keepAlive: true*/ },
         component: () => import('@/views/group/deviceGroupList.vue'),
       },
       {
@@ -145,13 +148,13 @@ export const asyncRoutes = [
       {
         path: 'addressBookName',
         name: 'UserAddressBookName',
-        meta: { title: 'AddressBookNameManage', icon: 'Collection' /*keepAlive: true*/ },
+        meta: { title: 'AddressBookNameManage', icon: 'Share' /*keepAlive: true*/ },
         component: () => import('@/views/address_book/collection.vue'),
       },
       {
         path: 'addressBook',
         name: 'UserAddressBook',
-        meta: { title: 'AddressBookManage', icon: 'Notebook' /*keepAlive: true*/ },
+        meta: { title: 'AddressBookManage', icon: 'Monitor' /*keepAlive: true*/ },
         component: () => import('@/views/address_book/index.vue'),
       },
       {
@@ -169,7 +172,7 @@ export const asyncRoutes = [
       {
         path: '/userToken',
         name: 'UserToken',
-        meta: { title: 'UserToken', icon: 'Ticket' /*keepAlive: true*/ },
+        meta: { title: 'UserToken', icon: 'Key' /*keepAlive: true*/ },
         component: () => import('@/views/user/token.vue'),
       },
       {

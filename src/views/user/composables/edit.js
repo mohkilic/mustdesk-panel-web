@@ -1,13 +1,14 @@
 import { ref, onMounted, reactive, watch } from 'vue'
-import { create, detail, update, remove } from '@/api/user'
+import { changePwd, create, detail, list, update } from '@/api/user'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { useRouter } from 'vue-router'
 import { list as groups } from '@/api/group'
 import { T } from '@/utils/i18n'
+import { ENABLE_STATUS } from '@/utils/common_options'
 
 export function useGetDetail (id) {
   let item = ref({})  //保留原始值
-  let form = ref({})
+  let form = ref(id > 0 ? {} : { group_id: 1, status: ENABLE_STATUS, is_admin: false })
   const groupsList = ref([])
   const getDetail = async (id) => {
     const res = await detail(id)
@@ -41,6 +42,7 @@ export function useSubmit (form, id) {
     // email: [{ required: true, message: T('ParamRequired', { param: T('Email') }) }],
     group_id: [{ required: true, message: T('ParamRequired', { param: T('Group') }) }],
     // nickname: [{ required: true, message: '昵称是必须的' }],
+    password: [{ required: true, min: 8, max: 32, message: 'Şifre 8 ile 32 karakter arasında olmalı' }],
     status: [{ required: true, message: T('ParamRequired', { param: T('Status') }) }],
   })
 
@@ -50,8 +52,20 @@ export function useSubmit (form, id) {
   }
 
   const submitCreate = async () => {
-    const res = await create(form.value).catch(_ => false)
-    return res.code === 0
+    const { password, ...user } = form.value
+    const res = await create(user).catch(_ => false)
+    if (!res) {
+      return false
+    }
+    // The panel creates accounts without a password, so it is set right after.
+    const found = await list({ username: user.username, page_size: 9999 }).catch(_ => false)
+    const created = found && found.data.list.find(u => u.username === user.username)
+    if (!created || !await changePwd({ id: created.id, password }).catch(_ => false)) {
+      ElMessage.warning('Hesap açıldı ama şifre kaydedilemedi. Listeden "Şifreyi Sıfırla" ile belirleyin.')
+      router.back()
+      return false
+    }
+    return true
   }
 
   const submitUpdate = async () => {

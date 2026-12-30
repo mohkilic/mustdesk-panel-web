@@ -1,74 +1,58 @@
 <template>
   <div>
     <el-card class="list-query" shadow="hover">
-      <el-form inline label-width="120px">
-        <el-form-item :label="T('Owner')">
-          <el-select v-model="listQuery.user_id" clearable @change="changeQueryUser">
-            <el-option
-                v-for="item in allUsers"
-                :key="item.id"
-                :label="item.username"
-                :value="item.id"
-            ></el-option>
-          </el-select>
+      <el-form inline @submit.prevent="handlerQuery">
+        <el-form-item>
+          <el-input v-model="listQuery.q" clearable style="width: 300px" placeholder="Firma, bilgisayar adı ya da ID"
+                    @clear="handlerQuery" @keyup.enter="handlerQuery"></el-input>
         </el-form-item>
         <el-form-item :label="T('AddressBookName')">
-          <el-select v-model="listQuery.collection_id" clearable>
+          <el-select v-model="listQuery.collection_id" clearable placeholder="Bütün listeler" @change="handlerQuery">
             <el-option :value="0" :label="T('MyAddressBook')"></el-option>
             <el-option v-for="c in collectionListRes.list" :key="c.id" :label="c.name" :value="c.id"></el-option>
           </el-select>
         </el-form-item>
-        <el-form-item :label="T('Id')">
-          <el-input v-model="listQuery.id" clearable></el-input>
-        </el-form-item>
-        <el-form-item :label="T('Username')">
-          <el-input v-model="listQuery.username" clearable></el-input>
-        </el-form-item>
-        <el-form-item :label="T('Hostname')">
-          <el-input v-model="listQuery.hostname" clearable></el-input>
-        </el-form-item>
         <el-form-item>
-          <el-button type="primary" @click="handlerQuery">{{ T('Filter') }}</el-button>
-          <el-button type="danger" @click="toAdd">{{ T('Add') }}</el-button>
+          <el-button icon="el-icon-search" @click="handlerQuery">{{ T('Filter') }}</el-button>
+          <el-button type="primary" icon="el-icon-plus" @click="toAdd">Elle ekle</el-button>
         </el-form-item>
       </el-form>
     </el-card>
     <el-card class="list-body" shadow="hover">
       <!--      <el-tag type="danger" style="margin-bottom: 10px">不建议在此操作地址簿，可能会造成数据不同步</el-tag>-->
       <el-table :data="listRes.list" v-loading="listRes.loading" border>
-        <el-table-column prop="id" label="ID" align="center" width="200">
+        <el-table-column prop="alias" :label="T('Alias')" align="center" min-width="220" show-overflow-tooltip>
           <template #default="{row}">
-            <div>
-              <PlatformIcons :name="platformList.find(p=>p.label===row.platform)?.icon" style="width: 20px;height: 20px;display: inline-block" color="var(--basicBlack)"/>
-              {{ row.id }}
-              <el-icon @click="handleClipboard(row.id, $event)">
-                <CopyDocument/>
-              </el-icon>
-            </div>
+            <strong class="alias">{{ row.alias || row.hostname || row.id }}</strong>
           </template>
         </el-table-column>
-        <el-table-column prop="alias" :label="T('Alias')" align="center" min-width="180" show-overflow-tooltip/>
-        <el-table-column :label="T('Owner')" align="center" width="200">
+        <el-table-column :label="T('Status')" align="center" width="150">
           <template #default="{row}">
-            <span v-if="row.user_id"> <el-tag>{{ allUsers?.find(u => u.id === row.user_id)?.username }}</el-tag> </span>
+            <online-status :time="row.peer?.last_online_time"/>
           </template>
         </el-table-column>
-        <el-table-column prop="collection_id" :label="T('AddressBookName')" align="center" width="150">
+        <el-table-column prop="tags" label="Firma" align="center" min-width="150">
+          <template #default="{row}">
+            <el-tag v-for="t in row.tags" :key="t" size="small" style="margin: 2px 4px 2px 0">{{ t }}</el-tag>
+          </template>
+        </el-table-column>
+        <el-table-column prop="id" label="ID" align="center" min-width="170">
+          <template #default="{row}">
+            <span class="id">{{ row.id }}
+              <el-icon title="Kopyala" @click="handleClipboard(row.id, $event)"><CopyDocument/></el-icon>
+            </span>
+          </template>
+        </el-table-column>
+        <el-table-column prop="hostname" :label="T('Hostname')" align="center" min-width="150" show-overflow-tooltip/>
+        <el-table-column prop="collection_id" :label="T('AddressBookName')" align="center" min-width="130">
           <template #default="{row}">
             <span v-if="row.collection_id === 0">{{ T('MyAddressBook') }}</span>
             <span v-else>{{ row.collection?.name }}</span>
           </template>
         </el-table-column>
-        <el-table-column prop="username" :label="T('Username')" align="center" width="150"/>
-        <el-table-column prop="hostname" :label="T('Hostname')" align="center" width="150"/>
-        <el-table-column prop="tags" :label="T('Tags')" align="center" min-width="140">
-          <template #default="{row}">
-            <el-tag v-for="t in row.tags" :key="t" size="small" style="margin: 2px">{{ t }}</el-tag>
-          </template>
-        </el-table-column>
         <!--        <el-table-column prop="created_at" label="创建时间" align="center"/>-->
         <!--        <el-table-column prop="updated_at" label="更新时间" align="center"/>-->
-        <el-table-column :label="T('Actions')" align="center" class-name="table-actions" width="260" fixed="right">
+        <el-table-column :label="T('Actions')" align="center" class-name="table-actions" width="250" fixed="right">
           <template #default="{row}">
             <el-button type="success" @click="connectByClient(row.id)">{{ T('Link') }}</el-button>
             <el-button v-if="appStore.setting.appConfig.web_client" type="success" @click="toWebClientLink(row)">Web Client</el-button>
@@ -114,9 +98,6 @@
         </el-form-item>
         <el-form-item :label="T('Alias')" prop="alias">
           <el-input v-model="formData.alias"></el-input>
-        </el-form-item>
-        <el-form-item :label="T('Hash')" prop="hash">
-          <el-input v-model="formData.hash"></el-input>
         </el-form-item>
         <el-form-item :label="T('Hostname')" prop="hostname">
           <el-input v-model="formData.hostname"></el-input>
@@ -189,7 +170,7 @@
   import { useAppStore } from '@/store/app'
   import { handleClipboard } from '@/utils/clipboard'
   import { CopyDocument } from '@element-plus/icons'
-  import PlatformIcons from '@/components/icons/platform.vue'
+  import OnlineStatus from '@/components/onlineStatus.vue'
   import { loadAllUsers } from '@/global'
 
   const appStore = useAppStore()
@@ -202,6 +183,7 @@
     getList,
     handlerQuery,
     collectionListRes,
+    getCollectionList,
 
     del,
     formVisible,
@@ -214,14 +196,19 @@
     changeCollectionForUpdate,
     collectionListResForUpdate,
     tagListRes,
-
-    changeQueryUser,
   } = useRepositories('admin')
 
   if (route.query?.user_id) {
     listQuery.user_id = parseInt(route.query.user_id)
   }
+  listQuery.q = route.query?.q || null
+  watch(() => route.query, (query) => {
+    if (route.name !== 'UserAddressBook') return
+    listQuery.q = query.q || null
+    handlerQuery()
+  })
   onMounted(getAllUsers)
+  onMounted(getCollectionList)
   onMounted(getList)
   onActivated(getList)
 
@@ -235,6 +222,17 @@
 <style scoped lang="scss">
 .list-query .el-select {
   --el-select-width: 160px;
+}
+
+.alias {
+  font-weight: 600;
+}
+
+.id .el-icon {
+  margin-left: 4px;
+  vertical-align: -2px;
+  color: var(--el-text-color-secondary);
+  cursor: pointer;
 }
 
 .colors {
