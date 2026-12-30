@@ -73,7 +73,7 @@ export const asyncRoutes = [
       {
         path: 'address_book_collection',
         name: 'MyAddressBookCollection',
-        meta: { title: 'AddressBookName', icon: 'Collection' /*keepAlive: true*/ },
+        meta: { title: 'AddressBookNameManage', icon: 'Share' /*keepAlive: true*/ },
         component: () => import('@/views/my/address_book/collection.vue'),
       },
       {
@@ -85,7 +85,7 @@ export const asyncRoutes = [
       {
         path: 'tag',
         name: 'MyTagList',
-        meta: { title: 'Tags', icon: 'CollectionTag' /*keepAlive: true*/ },
+        meta: { title: 'TagsManage', icon: 'CollectionTag' /*keepAlive: true*/ },
         component: () => import('@/views/my/tag/index.vue'),
       },
       {

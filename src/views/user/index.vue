@@ -14,24 +14,24 @@
     </el-card>
     <el-card class="list-body" shadow="hover">
       <el-table :data="listRes.list" v-loading="listRes.loading" border>
-        <el-table-column prop="username" :label="T('Username')" align="center" min-width="160">
+        <el-table-column prop="username" :label="T('Username')" align="center" min-width="130">
           <template #default="{row}">
             <strong>{{ row.username }}</strong>
           </template>
         </el-table-column>
-        <el-table-column prop="nickname" :label="T('Nickname')" align="center" min-width="140"/>
-        <el-table-column label="Hesap türü" align="center" width="130">
+        <el-table-column prop="nickname" :label="T('Nickname')" align="center" min-width="120"/>
+        <el-table-column label="Hesap türü" align="center" width="115">
           <template #default="{row}">
             <el-tag :type="row.is_admin ? 'warning' : 'info'">{{ row.is_admin ? 'Yönetici' : 'Teknisyen' }}</el-tag>
           </template>
         </el-table-column>
-        <el-table-column :label="T('Group')" align="center">
+        <el-table-column :label="T('Group')" align="center" min-width="150">
           <template #default="{row}">
             <span v-if="row.group_id"> <el-tag>{{ listRes.groups?.find(g => g.id === row.group_id)?.name }} </el-tag> </span>
             <span v-else> - </span>
           </template>
         </el-table-column>
-        <el-table-column label="Hesap açık" align="center" width="120">
+        <el-table-column label="Hesap açık" align="center" width="110">
           <template #default="{row}">
             <el-switch v-model="row.status"
                        :active-value="ENABLE_STATUS"
@@ -40,9 +40,8 @@
             ></el-switch>
           </template>
         </el-table-column>
-        <el-table-column prop="remark" :label="T('Remark')" align="center"/>
-        <el-table-column prop="created_at" :label="T('CreatedAt')" align="center" width="180"/>
-        <el-table-column :label="T('Actions')" align="center" width="340">
+        <el-table-column prop="remark" :label="T('Remark')" align="center" min-width="90" show-overflow-tooltip/>
+        <el-table-column :label="T('Actions')" align="center" width="345" fixed="right">
           <template #default="{row}">
             <el-button type="primary" @click="toEdit(row)">Düzenle ve yetkiler</el-button>
             <el-button @click="changePass(row)">{{ T('ResetPassword') }}</el-button>

@@ -20,7 +20,7 @@
         <el-table-column prop="ip" label="IP" align="center" width="150"/>
         <el-table-column prop="type" label="Giriş türü" align="center" width="100"/>
         <el-table-column prop="platform" label="Sistem" align="center" width="120" show-overflow-tooltip/>
-        <el-table-column prop="created_at" :label="T('CreatedAt')" align="center"/>
+        <el-table-column prop="created_at" :label="T('CreatedAt')" align="center" width="180"/>
         <el-table-column :label="T('Actions')" align="center" width="150">
           <template #default="{row}">
             <el-button type="danger" @click="del(row)">{{ T('Delete') }}</el-button>

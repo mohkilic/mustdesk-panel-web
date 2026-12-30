@@ -3,7 +3,7 @@
     <el-card class="list-query" shadow="hover">
       <el-form inline label-width="80px">
         <el-form-item :label="T('Peer')">
-          <el-input v-model="listQuery.peer_id" clearable></el-input>
+          <el-input v-model="listQuery.peer_id" clearable placeholder="Müşteri adı ya da ID"></el-input>
         </el-form-item>
         <el-form-item :label="T('FromPeer')">
           <el-input v-model="listQuery.from_peer" clearable></el-input>
@@ -18,19 +18,27 @@
     <el-card class="list-body" shadow="hover">
       <el-table :data="listRes.list" v-loading="listRes.loading" border @selection-change="handleSelectionChange">
         <el-table-column type="selection" align="center" width="50"/>
-        <el-table-column prop="id" label="ID" align="center" width="100"/>
-        <el-table-column :label="T('Peer')" prop="peer_id" align="center" width="120"/>
-        <el-table-column :label="T('FromPeer')" prop="from_peer" align="center" width="120"/>
-        <el-table-column :label="T('FromName')" prop="from_name" align="center" width="120"/>
+        <el-table-column :label="T('Peer')" align="center" min-width="200">
+          <template #default="{row}">
+            <strong>{{ row.alias || row.peer_id }}</strong>
+            <div v-if="row.alias" class="sub">{{ row.peer_id }}</div>
+          </template>
+        </el-table-column>
+        <el-table-column :label="T('FromName')" align="center" min-width="150">
+          <template #default="{row}">
+            {{ row.from_name || '-' }}
+            <div class="sub">{{ row.from_peer }}</div>
+          </template>
+        </el-table-column>
         <el-table-column :label="T('Ip')" prop="ip" align="center" width="120"/>
-        <el-table-column pop="type" :label="T('Type')" align="center" width="120">
+        <el-table-column prop="type" :label="T('Type')" align="center" width="90">
           <template #default="{row}">
             <el-tag v-if="row.type === 1" type="warning">{{ T('File') }}</el-tag>
             <el-tag v-else>{{ T('Common') }}</el-tag>
           </template>
         </el-table-column>
-        <el-table-column prop="created_at" :label="T('CreatedAt')" align="center"/>
-        <el-table-column :label="T('CloseTime')" prop="close_time" align="center"/>
+        <el-table-column prop="created_at" :label="T('CreatedAt')" align="center" width="180"/>
+        <el-table-column :label="T('CloseTime')" prop="close_time" align="center" width="180"/>
         <el-table-column :label="T('Actions')" align="center" width="150">
           <template #default="{row}">
             <el-button type="danger" @click="del(row)">{{ T('Delete') }}</el-button>
@@ -85,4 +93,9 @@
 
 <style scoped lang="scss">
 
+.sub {
+  color: var(--el-text-color-secondary);
+  font-size: 12px;
+  line-height: 1.4;
+}
 </style>

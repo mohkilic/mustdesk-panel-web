@@ -52,7 +52,7 @@
   const getMyOauth = async () => {
     const res = await myOauth().catch(_ => false)
     if (res) {
-      oidcData.value = res.data
+      oidcData.value = res.data || []
     }
 
   }

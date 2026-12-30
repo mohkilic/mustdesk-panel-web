@@ -494,7 +494,7 @@
                          "One":  "Kullanılamaz"
                      },
     "ServerCmdTips":  {
-                          "One":  "Bu özellik deneyseldir. Panel ve bağlantı sunucularının aynı bilgisayarda çalışması gerekir. Ayrıntı: {wiki}"
+                          "One":  "Bu özellik deneyseldir. Panel ve bağlantı sunucularının aynı bilgisayarda çalışması gerekir."
                       },
     "Refresh":  {
                     "One":  "Yenile"

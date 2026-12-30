@@ -8,6 +8,9 @@
       <el-button v-if="isAdmin" :loading="loading" icon="el-icon-refresh" @click="load">Yenile</el-button>
     </div>
 
+    <el-alert v-if="!isAdmin" type="info" :closable="false" show-icon title="Müşterilere MustDesk Teknik programından bağlanırsınız."
+              description="Şirketin müşteri listesi programdaki adres defterindedir. Bu panelde hesabınızı ve kendi eklediğiniz bilgisayarları yönetirsiniz."/>
+
     <template v-if="isAdmin && data">
       <el-card v-if="steps.some(s => !s.done)" class="block" shadow="never">
         <h2>Kurulumu tamamlayın</h2>
@@ -35,7 +38,7 @@
           <div class="chart" role="img" :aria-label="chartText">
             <div v-for="d in days" :key="d.date" class="day" :title="`${d.long}: ${d.count} bağlantı`">
               <span class="count">{{ d.count }}</span>
-              <span class="bar" :style="{ height: d.height }"></span>
+              <span v-if="d.count" class="bar" :style="{ height: d.height }"></span>
               <span class="name">{{ d.short }}</span>
             </div>
           </div>

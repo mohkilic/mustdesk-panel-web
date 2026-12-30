@@ -45,7 +45,7 @@
             </el-upload>
             <el-button @click="showImport=false" type="primary">{{ T('Cancel') }}</el-button>
             <template #reference>
-              <el-button @click="showImport=true" icon="el-icon-upload2">{{ T('Import') }}</el-button>
+              <el-button @click="showImport=true" icon="el-icon-upload">{{ T('Import') }}</el-button>
             </template>
           </el-popover>
           <el-button type="danger" plain icon="el-icon-delete" @click="toBatchDelete">{{ T('BatchDelete') }}</el-button>
@@ -61,7 +61,7 @@
       <el-table :data="listRes.list" v-loading="listRes.loading" border @selection-change="handleSelectionChange">
         <el-table-column type="selection" width="55" align="center"/>
         <template v-for="c in visibleColumns.filter(cc => cc.visible)" :key="c">
-          <el-table-column v-if="c.name==='id'" prop="id" label="ID" align="center" width="150">
+          <el-table-column v-if="c.name==='id'" prop="id" label="ID" align="center" min-width="180">
             <template #default="{row}">
               <span>{{ row.id }} <el-icon @click="handleClipboard(row.id, $event)"><CopyDocument/></el-icon></span>
             </template>
@@ -70,7 +70,7 @@
           <el-table-column v-if="c.name==='hostname'" prop="hostname" :label="T('Hostname')" align="center" min-width="150" show-overflow-tooltip/>
           <el-table-column v-if="c.name==='memory'" prop="memory" :label="T('Memory')" align="center" width="120"/>
           <el-table-column v-if="c.name==='os'" prop="os" :label="T('Os')" align="center" min-width="170" show-overflow-tooltip/>
-          <el-table-column v-if="c.name==='last_online_time'" prop="last_online_time" :label="T('LastOnlineTime')" align="center" min-width="120">
+          <el-table-column v-if="c.name==='last_online_time'" prop="last_online_time" :label="T('LastOnlineTime')" align="center" min-width="150">
             <template #default="{row}">
               <online-status :time="row.last_online_time"/>
             </template>
@@ -373,7 +373,7 @@
     const res = await list(q).catch(_ => false)
     if (res) {
       const data = res.data.list.map(item => {
-        item.last_online_time = item.last_online_time ? new Date(item.last_online_time * 1000).toLocaleString() : '-'
+        item.last_online_time = item.last_online_time ? new Date(item.last_online_time * 1000).toLocaleString('tr-TR') : '-'
         delete item.user_id
         delete item.user
         return item
