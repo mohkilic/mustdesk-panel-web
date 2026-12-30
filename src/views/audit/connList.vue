@@ -39,6 +39,11 @@
         </el-table-column>
         <el-table-column prop="created_at" :label="T('CreatedAt')" align="center" width="180"/>
         <el-table-column :label="T('CloseTime')" prop="close_time" align="center" width="180"/>
+        <el-table-column label="Not" min-width="200">
+          <template #default="{row}">
+            <span class="note">{{ row.note || '-' }}</span>
+          </template>
+        </el-table-column>
         <el-table-column :label="T('Actions')" align="center" width="90">
           <template #default="{row}">
             <el-button type="danger" @click="del(row)">{{ T('Delete') }}</el-button>
@@ -92,6 +97,10 @@
 </script>
 
 <style scoped lang="scss">
+.note {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
 
 .sub {
   color: var(--el-text-color-secondary);
