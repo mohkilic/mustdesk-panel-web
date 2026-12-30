@@ -9,7 +9,7 @@
     </div>
 
     <el-alert v-if="!isAdmin" type="info" :closable="false" show-icon title="Müşterilere MustDesk Teknik programından bağlanırsınız."
-              description="Şirketin müşteri listesi programdaki adres defterindedir. Bu panelde hesabınızı ve kendi eklediğiniz bilgisayarları yönetirsiniz."/>
+              description="Şirketin müşteri listesi programdaki Müşteriler sekmesindedir. Bu panelde hesabınızı ve kendi eklediğiniz bilgisayarları yönetirsiniz."/>
 
     <template v-if="isAdmin && data">
       <el-card v-if="steps.some(s => !s.done)" class="block" shadow="never">
@@ -200,6 +200,20 @@ h2 {
 
   &.section {
     margin-top: 26px;
+  }
+}
+
+.el-alert {
+  --el-alert-bg-color: var(--el-color-primary-light-9);
+  padding: 14px 18px;
+  color: var(--el-text-color-primary);
+
+  :deep(.el-alert__icon) {
+    color: var(--el-color-primary);
+  }
+
+  :deep(.el-alert__description) {
+    color: var(--el-text-color-regular);
   }
 }
 

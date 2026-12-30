@@ -153,12 +153,11 @@
 
 .colors {
   display: flex;
-  justify-content: center;
   align-items: center;
 
   .colorbox {
-    width: 50px;
     height: 30px;
+    margin-right: 12px;
     display: flex;
     justify-content: center;
     align-items: center;

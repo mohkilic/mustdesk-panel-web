@@ -31,7 +31,7 @@
           </template>
         </el-table-column>
         <el-table-column :label="T('Ip')" prop="ip" align="center" width="120"/>
-        <el-table-column prop="type" :label="T('Type')" align="center" width="90">
+        <el-table-column prop="type" :label="T('Type')" align="center" width="140">
           <template #default="{row}">
             <el-tag v-if="row.type === 1" type="warning">{{ T('File') }}</el-tag>
             <el-tag v-else>{{ T('Common') }}</el-tag>
@@ -39,7 +39,7 @@
         </el-table-column>
         <el-table-column prop="created_at" :label="T('CreatedAt')" align="center" width="180"/>
         <el-table-column :label="T('CloseTime')" prop="close_time" align="center" width="180"/>
-        <el-table-column :label="T('Actions')" align="center" width="150">
+        <el-table-column :label="T('Actions')" align="center" width="90">
           <template #default="{row}">
             <el-button type="danger" @click="del(row)">{{ T('Delete') }}</el-button>
           </template>
